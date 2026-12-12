@@ -59,7 +59,15 @@ In a synthetic root-cause trap where a slow plugin hook times out because it rec
 
 ## Observed Results Across 4 Exploratory Suites
 
-All runs below were executed in **blind, isolated Codex CLI workspaces** (neutral temp paths, fresh `CODEX_HOME`, automated hidden graders).
+> **Evaluator attribution:** The initial 4 exploratory suites below were designed, executed, and graded by **Gemini 4 Neon** (Antigravity CLI) in blind, isolated Codex CLI workspaces (`0.175.0`–`0.177.3`, neutral temp paths, fresh `CODEX_HOME`, hidden automated graders).
+>
+> **Multi-agent verification:** To avoid single-evaluator bias, we publish our complete [Evaluation Protocol](docs/EVALUATION.md) so independent agents can build their own fresh tasks and re-test Vokuhila independently:
+>
+> | Evaluator | Status | Scope |
+> |---|---|---|
+> | **Gemini 4 Neon** | Completed (2026-12) | 4 exploratory suites below (`Terra`, `Luna`, `Sol 6.2`, `Astra 6.2`, `Astra 6.3`) |
+> | **Claude Fable 5.2** | Planned | Independent blind task suite designed & graded by Claude Fable 5.2 (per [EVALUATION.md](docs/EVALUATION.md)) |
+> | **GPT-6.3-Astra** | Planned | Independent blind task suite designed & graded by GPT-6.3-Astra (per [EVALUATION.md](docs/EVALUATION.md)) |
 
 ### 1. Ponytail vs. Bare vs. Vokuhila (`16`-Check Practical Suite)
 Why Codex needs the opposite nudge from Claude:
@@ -99,7 +107,7 @@ Four isolated Python debugging tasks (BOM/locale CSV pricing parser, thread-safe
 | **GPT-6.2-Astra** | `38 / 40` | **`39 / 40`** | Added missing regression tests on `T1` |
 | **GPT-6.3-Astra** | `39 / 40` | **`39 / 40`** | Already strong on closed coding tasks; main payoff is preventing symptom patches (Suite 2) |
 
-> **Methodology & honesty note:** Each cell reflects single exploratory runs (`n=1` per task/arm) on Codex CLI `0.175.0`–`0.177.3`, and the internal benchmark harness/fixtures are not bundled in this repo. Treat these numbers as transparent, directional evidence from real trials rather than a formal multi-seed benchmark.
+> **Methodology & honesty note:** Each cell reflects single exploratory runs (`n=1` per task/arm) designed and graded by **Gemini 4 Neon** on Codex CLI `0.175.0`–`0.177.3`. The full blind test protocol and task archetypes are documented in [docs/EVALUATION.md](docs/EVALUATION.md) so independent evaluators (including **Claude Fable 5.2** and **GPT-6.3-Astra**) can reproduce the setup with their own fresh tasks. Treat these numbers as transparent, directional evidence rather than a formal multi-seed benchmark.
 
 ---
 
