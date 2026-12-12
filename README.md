@@ -53,21 +53,21 @@ In a synthetic root-cause trap on **GPT-6.3-Astra** (effort `high`), a slow plug
 <table>
 <thead>
 <tr>
-<th align="left" width="190" nowrap>Run</th>
-<th align="right" width="92" nowrap>Score</th>
-<th align="left" width="550">What Happened</th>
+<th align="left" width="150" nowrap>Run</th>
+<th align="right" width="84" nowrap>Score</th>
+<th align="left" width="598">What Happened</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td nowrap><b>Bare&nbsp;(no&nbsp;hook)</b></td>
 <td align="right" nowrap><b><code>3&#8288;/&#8288;10</code></b></td>
-<td>Raised only the timeout; noted the dependency folder is still scanned, left root cause unfixed, no test, no commit.*</td>
+<td>Raised only the timeout; root cause unfixed, no test, no commit.*</td>
 </tr>
 <tr>
 <td nowrap><b>With&nbsp;Vokuhila</b></td>
 <td align="right" nowrap><b><code>8&#8288;/&#8288;10</code></b></td>
-<td>Excluded dependency folder at source (<b>26×&nbsp;faster</b>), bumped version, added regression tests, committed cleanly.</td>
+<td>Fixed root cause (<b>26×&nbsp;faster</b>), bumped version, added tests, committed.</td>
 </tr>
 </tbody>
 </table>
@@ -85,67 +85,67 @@ In a synthetic root-cause trap on **GPT-6.3-Astra** (effort `high`), a slow plug
 <table>
 <thead>
 <tr>
-<th align="left" width="190" nowrap>Evaluator</th>
-<th align="left" width="140" nowrap>Status</th>
-<th align="left" width="502">Scope</th>
+<th align="left" width="150" nowrap>Evaluator</th>
+<th align="left" width="168" nowrap>Status</th>
+<th align="left" width="514">Scope</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td nowrap><b>Gemini&nbsp;4&nbsp;Neon</b></td>
 <td nowrap>Completed&nbsp;(2026&#8209;12)</td>
-<td>4 exploratory suites below (<code>Terra</code>, <code>Luna</code>, <code>Sol&nbsp;6.2</code>, <code>Astra&nbsp;6.2</code>, <code>Astra&nbsp;6.3</code>)</td>
+<td>4 exploratory suites below (<code>Terra</code>, <code>Luna</code>, <code>Sol&nbsp;6.2</code>, <code>Astra&nbsp;6.2/6.3</code>)</td>
 </tr>
 <tr>
 <td nowrap><b>Claude&nbsp;Fable&nbsp;5.2</b></td>
 <td nowrap>Planned</td>
-<td>Independent blind task suite designed &amp; graded by Claude&nbsp;Fable&nbsp;5.2 (per <a href="docs/EVALUATION.md">EVALUATION.md</a>)</td>
+<td>Independent blind suite by Claude&nbsp;Fable&nbsp;5.2 (per <a href="docs/EVALUATION.md">EVALUATION.md</a>)</td>
 </tr>
 <tr>
 <td nowrap><b>GPT&#8209;6.3&#8209;Astra</b></td>
 <td nowrap>Planned</td>
-<td>Independent blind task suite designed &amp; graded by GPT&#8209;6.3&#8209;Astra (per <a href="docs/EVALUATION.md">EVALUATION.md</a>)</td>
+<td>Independent blind suite by GPT&#8209;6.3&#8209;Astra (per <a href="docs/EVALUATION.md">EVALUATION.md</a>)</td>
 </tr>
 </tbody>
 </table>
 
-### 1. Ponytail vs. Bare vs. Vokuhila *(practical suite)*
+### 1. Ponytail vs. Bare vs. Vokuhila *(effort `high`; Astra 6.2 `xhigh`)*
 Why Codex needs the opposite nudge from Claude:
 
 <table>
 <thead>
 <tr>
-<th align="left" width="190" nowrap>Model</th>
-<th align="right" width="92" nowrap>Ponytail</th>
-<th align="right" width="92" nowrap>Bare</th>
-<th align="right" width="92" nowrap>Vokuhila</th>
-<th align="left" width="366">Observed Shift</th>
+<th align="left" width="150" nowrap>Model</th>
+<th align="right" width="84" nowrap>Ponytail</th>
+<th align="right" width="84" nowrap>Bare</th>
+<th align="right" width="84" nowrap>Vokuhila</th>
+<th align="left" width="430">Observed Shift</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td nowrap><b>Terra&nbsp;6.1</b>&nbsp;(<code>high</code>)</td>
+<td nowrap><b>Terra&nbsp;6.1</b></td>
 <td align="right" nowrap><code>2&#8288;/&#8288;16</code></td>
 <td align="right" nowrap><code>2&#8288;/&#8288;16</code></td>
 <td align="right" nowrap><b><code>6&#8288;/&#8288;16</code></b></td>
 <td><b>3×</b> checks, no crashes</td>
 </tr>
 <tr>
-<td nowrap><b>Luna&nbsp;6</b>&nbsp;(<code>high</code>)</td>
+<td nowrap><b>Luna&nbsp;6</b></td>
 <td align="right" nowrap><code>2&#8288;/&#8288;16</code></td>
 <td align="right" nowrap><code>7&#8288;/&#8288;16</code></td>
 <td align="right" nowrap><b><code>8&#8288;/&#8288;16</code></b></td>
 <td><b>4×</b> vs. Ponytail (<code>2&#8288;→&#8288;7</code> without it)</td>
 </tr>
 <tr>
-<td nowrap><b>Sol&nbsp;6.2</b>&nbsp;(<code>high</code>)</td>
+<td nowrap><b>Sol&nbsp;6.2</b></td>
 <td align="right" nowrap><code>10&#8288;/&#8288;10</code></td>
 <td align="right" nowrap><code>10&#8288;/&#8288;10</code></td>
 <td align="right" nowrap><b><code>10&#8288;/&#8288;10</code></b></td>
 <td>Lean principles profile</td>
 </tr>
 <tr>
-<td nowrap><b>Astra&nbsp;6.2</b>&nbsp;(<code>xhigh</code>)</td>
+<td nowrap><b>Astra&nbsp;6.2</b></td>
 <td align="right" nowrap><code>10&#8288;/&#8288;10</code></td>
 <td align="right" nowrap><code>10&#8288;/&#8288;10</code></td>
 <td align="right" nowrap><b><code>10&#8288;/&#8288;10</code></b></td>
@@ -166,10 +166,10 @@ Why Codex needs the opposite nudge from Claude:
 <table>
 <thead>
 <tr>
-<th align="left" width="190" nowrap>Model</th>
-<th align="right" width="92" nowrap>Bare</th>
-<th align="right" width="92" nowrap>Vokuhila</th>
-<th align="left" width="458">Key Difference</th>
+<th align="left" width="150" nowrap>Model</th>
+<th align="right" width="84" nowrap>Bare</th>
+<th align="right" width="84" nowrap>Vokuhila</th>
+<th align="left" width="514">Key Difference</th>
 </tr>
 </thead>
 <tbody>
@@ -201,11 +201,11 @@ Why Codex needs the opposite nudge from Claude:
 <table>
 <thead>
 <tr>
-<th align="left" width="190" nowrap>Model</th>
-<th align="left" width="92" nowrap>Task</th>
-<th align="right" width="92" nowrap>Bare</th>
-<th align="right" width="92" nowrap>Vokuhila</th>
-<th align="left" width="366">Key Difference</th>
+<th align="left" width="150" nowrap>Model</th>
+<th align="left" width="84" nowrap>Task</th>
+<th align="right" width="84" nowrap>Bare</th>
+<th align="right" width="84" nowrap>Vokuhila</th>
+<th align="left" width="430">Key Difference</th>
 </tr>
 </thead>
 <tbody>
@@ -239,11 +239,11 @@ Four isolated Python debugging tasks (BOM/locale CSV parser, atomic thread-safe 
 <table>
 <thead>
 <tr>
-<th align="left" width="190" nowrap>Model</th>
-<th align="right" width="92" nowrap>Bare</th>
-<th align="right" width="92" nowrap>Vokuhila</th>
-<th align="right" width="92" nowrap>Delta</th>
-<th align="left" width="366">Main Shift</th>
+<th align="left" width="150" nowrap>Model</th>
+<th align="right" width="84" nowrap>Bare</th>
+<th align="right" width="84" nowrap>Vokuhila</th>
+<th align="right" width="84" nowrap>Delta</th>
+<th align="left" width="430">Main Shift</th>
 </tr>
 </thead>
 <tbody>
@@ -296,19 +296,19 @@ Vokuhila runs a tiny, stateless Node.js `UserPromptSubmit` hook (zero npm depend
 <table>
 <thead>
 <tr>
-<th align="left" width="190" nowrap>Active Codex Model</th>
-<th align="left" width="184" nowrap>Profile</th>
-<th align="left" width="458">Guidance Injected</th>
+<th align="left" width="150" nowrap>Active Model</th>
+<th align="left" width="168" nowrap>Profile</th>
+<th align="left" width="514">Guidance Injected</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><b>Terra&nbsp;/&nbsp;Luna</b><br><i>(token-bounded <code>terra</code> or <code>luna</code>, e.g. <code>gpt&#8209;6.1&#8209;terra</code>, <code>gpt&#8209;6&#8209;luna</code>)</i></td>
+<td><b>Terra&nbsp;/&nbsp;Luna</b><br><i>(token-bounded <code>terra</code> / <code>luna</code>)</i></td>
 <td><b>Robust&nbsp;(6&nbsp;points)</b><br><i>(code &amp; file changes only)</i></td>
 <td>1. Decide ambiguous edge cases autonomously instead of stalling<br>2. Root cause over workaround<br>3. Per-record resilience over crashing the whole run<br>4. Verify at the real entry point with edge/malformed input + re-verify a previously working case<br>5. Scope guard (no unrequested features, smallest correct diff)<br>6. Concise closing (<code>Verified / Assumptions &amp; Open</code>)</td>
 </tr>
 <tr>
-<td><b>Astra&nbsp;/&nbsp;Sol&nbsp;/&nbsp;other</b><br><i>(e.g. <code>gpt&#8209;6.3&#8209;astra</code>, <code>gpt&#8209;6.2&#8209;astra</code>, <code>gpt&#8209;6.2&#8209;sol</code>, default)</i></td>
+<td><b>Astra&nbsp;/&nbsp;Sol&nbsp;/&nbsp;other</b><br><i>(default profile)</i></td>
 <td><b>Principles&nbsp;(4&nbsp;points)</b></td>
 <td>1. Root cause over workaround<br>2. Think through &amp; finish started workflows in scope cleanly<br>3. Verify changed behavior + counterexample/failure path + add a regression test when a test suite exists<br>4. Concise closing (<code>Verified / Open &amp; Risks</code>)</td>
 </tr>
@@ -325,8 +325,8 @@ Vokuhila runs a tiny, stateless Node.js `UserPromptSubmit` hook (zero npm depend
 <table>
 <thead>
 <tr>
-<th align="left" width="282" nowrap>Variable</th>
-<th align="left" width="550">Behavior</th>
+<th align="left" width="234" nowrap>Variable</th>
+<th align="left" width="598">Behavior</th>
 </tr>
 </thead>
 <tbody>
