@@ -1,0 +1,25 @@
+{
+  "name": "vokuhila",
+  "version": "1.0.0",
+  "description": "Codex-only advisory quality booster: model-adaptive thoroughness & root-cause profiles (Terra/Luna robust profile, Astra/Sol/default principles profile) via UserPromptSubmit hook plus on-demand /vokuhila deep verification.",
+  "author": {
+    "name": "Poxel2"
+  },
+  "license": "MIT",
+  "skills": "./codex-skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "Vokuhila",
+    "shortDescription": "Codex-only advisory quality & root-cause booster (complementary to Ponytail).",
+    "longDescription": "Business in the front, thoroughness in the back: model-adaptive robustness and autonomy gates for Terra/Luna, root-cause and follow-through principles for Astra/Sol/default, and on-demand /vokuhila deep verification.",
+    "developerName": "Poxel2",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions",
+      "Lifecycle hooks"
+    ],
+    "defaultPrompt": [
+      "Use /vokuhila for a thorough implementation with full edge-case and regression verification."
+    ]
+  }
+}

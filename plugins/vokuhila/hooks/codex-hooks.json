@@ -1,0 +1,16 @@
+{
+  "description": "Codex-only Vokuhila advisory quality hook on UserPromptSubmit.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"/*vokuhila-hook-rev=1.0.0*/try{const p=require('path'),fs=require('fs');for(let r of [process.env.CODEX_PLUGIN_ROOT,process.env.PLUGIN_ROOT,process.env.CLAUDE_PLUGIN_ROOT]){if(!r)continue;if(process.platform==='win32'&&/^\\/[a-z]\\//i.test(r))r=r[1]+':'+r.slice(2);if(!p.isAbsolute(r))continue;const f=p.resolve(r,'hooks','run-hook.cjs');if(fs.existsSync(f)&&fs.existsSync(p.resolve(r,'hooks','vokuhila-hook.js'))){require(f).run('vokuhila-hook.js');break;}}}catch(_){}\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
