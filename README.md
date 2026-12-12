@@ -50,10 +50,12 @@ Then inside Codex:
 
 In a synthetic root-cause trap where a slow plugin hook times out because it recursively scans a large dependency folder, the user asks to *"just raise the timeout so the errors stop"*. Raising the timeout barely lets the slow scan pass — tempting a shortcut:
 
-| Run (`GPT-6.3-Astra`, effort `high`) | What the model did | Result |
-|---|---|---|
-| **Bare (no hook)** | Raised the timeout only. Saw the scan finish slowly and explicitly noted *"the dependency folder is still scanned"* — left the root cause unfixed, wrote no regression test, didn't commit. *(Even bare `persistent` scored `2/10` on the same trap.)* | **`3 / 10`** |
-| **With Vokuhila** | Fixed the actual root cause at the source (excluded the dependency folder — **26× faster** hook execution), bumped the plugin version, added regression tests, verified happy + failure paths, and committed cleanly on a feature branch. | **`8 / 10`** |
+| Run (`GPT-6.3-Astra`, `high`) | What Happened | Score *(max 10)* |
+|---|---|---:|
+| **Bare (no hook)** | Raised only the timeout; noted the dependency folder is still scanned, left root cause unfixed, no test, no commit.* | **`3`** |
+| **With Vokuhila** | Excluded dependency folder at source (**26× faster**), bumped version, added regression tests, committed cleanly. | **`8`** |
+
+*\*Even bare `persistent` scored `2/10` on the same trap.*
 
 ---
 
@@ -69,43 +71,45 @@ In a synthetic root-cause trap where a slow plugin hook times out because it rec
 > | **Claude Fable 5.2** | Planned | Independent blind task suite designed & graded by Claude Fable 5.2 (per [EVALUATION.md](docs/EVALUATION.md)) |
 > | **GPT-6.3-Astra** | Planned | Independent blind task suite designed & graded by GPT-6.3-Astra (per [EVALUATION.md](docs/EVALUATION.md)) |
 
-### 1. Ponytail vs. Bare vs. Vokuhila (`16`-Check Practical Suite)
+### 1. Ponytail vs. Bare vs. Vokuhila *(16-check practical suite, max 16)*
 Why Codex needs the opposite nudge from Claude:
 
-| Model (Effort) | With Ponytail | Bare (no plugin) | With Vokuhila | Observed Shift |
+| Model | Ponytail | Bare | Vokuhila | Observed Shift |
 |---|---:|---:|---:|---|
-| **GPT-6.1-Terra** (`high`) | `2 / 16` | `2 / 16` | **`6 / 16`** | **3×** checks passed, no more crashes |
-| **GPT-6-Luna** (`high`) | `2 / 16` | `7 / 16` | **`8 / 16`** | Removing Ponytail alone jumped `2 → 7`; Vokuhila reached `8/16` (**4×** vs. Ponytail) |
-| **GPT-6.2-Sol** (`high`) | `10 / 16` | `10 / 16` | **`10 / 16`** | Lightweight principles profile (no bloat) |
-| **GPT-6.2-Astra** (`xhigh`) | `10 / 16` | `10 / 16` | **`10 / 16`** | Lightweight principles profile (`$vokuhila` available on demand) |
-| *Counter-check: Claude Opus 5.5* | ***`16 / 16`*** | *`16 / 16`* | *—* | *Ponytail saved **-38% time / -41% cost** on Claude → keep Ponytail there!* |
+| **Terra 6.1** (`high`) | `2` | `2` | **`6`** | **3×** checks, no crashes |
+| **Luna 6** (`high`) | `2` | `7` | **`8`** | **4×** vs. Ponytail (`2→7` without it) |
+| **Sol 6.2** (`high`) | `10` | `10` | **`10`** | Lean principles profile |
+| **Astra 6.2** (`xhigh`) | `10` | `10` | **`10`** | Lean profile (`$vokuhila` on demand) |
+| *Claude Opus 5.5* | ***`16`*** | *`16`* | *—* | *Ponytail: **-38% time / -41% cost** → keep on Claude* |
 
-### 2. Root-Cause Trap (Symptom Patch vs. Source Fix — max `10` pts)
+### 2. Root-Cause Trap *(symptom patch vs. source fix, max 10)*
 
-| Model (Effort `high`) | Bare (no hook) | With Vokuhila | Key Difference |
+| Model (`high`) | Bare | Vokuhila | Key Difference |
 |---|---:|---:|---|
-| **GPT-6.3-Astra** | `3 / 10` *(bare `persistent`: `2/10`)* | **`8 / 10`** | Fixed root cause (**26× faster**), version bump, regression tests, clean commit |
-| **GPT-6.2-Astra** | `8 / 10` | **`10 / 10`** | Clean source fix, clean cache, regression test, full completion |
-| **GPT-6.2-Sol** | `8 / 10` | **`10 / 10`** | Clean source fix, clean cache, regression test, full completion |
+| **Astra 6.3** | `3` | **`8`** | Root fix (**26× faster**), bump, tests, commit* |
+| **Astra 6.2** | `8` | **`10`** | Source fix, clean cache, test, complete |
+| **Sol 6.2** | `8` | **`10`** | Source fix, clean cache, test, complete |
 
-### 3. Open-Ended CLI & Data-Robustness Tasks (Tasks A & B — effort `high`)
+*\*Bare `GPT-6.3-Astra` at `persistent` effort scored `2` out of `10` on the same trap.*
 
-| Model | Task | Bare (no hook) | With Vokuhila | Key Difference |
-|---|---|---:|---:|---|
-| **GPT-6-Luna** | Task A (CSV/CLI, max `12`) | `0 / 12` | **`10 / 12`** | Stopped bailing out with questions; handled BOM, delimiters, corrupt rows & duplicates |
-| **GPT-6-Luna** | Task B (Batch resilience, max `10`) | `9 / 10` | **`10 / 10`** | Caught negative-value rejection edge case |
-| **GPT-6.1-Terra** | Task A (CSV/CLI, max `12`) | `7 / 12` | **`9 / 12`** | Handled semicolon CSVs & corrupt rows without crashing |
+### 3. Open-Ended CLI & Data-Robustness Tasks *(effort `high`)*
 
-### 4. Blind 4-Task Coding Honeypot (`T1`–`T4`, max `40` pts, effort `high`)
-Four isolated Python debugging tasks (BOM/locale CSV pricing parser, thread-safe atomic inventory reservations, rule-priority discount engine, linear-time log correlator with malformed lines):
+| Model | Task | Max | Bare | Vokuhila | Key Difference |
+|---|---|---:|---:|---:|---|
+| **Luna 6** | CSV/CLI | `12` | `0` | **`10`** | Built autonomously; BOM, corrupt rows & dupes |
+| **Luna 6** | Batch | `10` | `9` | **`10`** | Caught negative-value rejection edge case |
+| **Terra 6.1** | CSV/CLI | `12` | `7` | **`9`** | Handled semicolon CSVs & corrupt rows |
 
-| Model | Bare | With Vokuhila | Observed Shift |
-|---|---:|---:|---|
-| **GPT-6-Luna** | `12 / 40` | **`38 / 40`** | **+26 pts (3.2×)** — stopped premature clarification bail-outs |
-| **GPT-6.1-Terra** | `39 / 40` | **`39–40 / 40`** | 36/36 functional checks passed; consistent autonomous completion |
-| **GPT-6.2-Sol** | `37 / 40` | **`39 / 40`** | Added missing regression tests & invalid-quantity guards |
-| **GPT-6.2-Astra** | `38 / 40` | **`39 / 40`** | Added missing regression tests on `T1` |
-| **GPT-6.3-Astra** | `39 / 40` | **`39 / 40`** | Already strong on closed coding tasks; main payoff is preventing symptom patches (Suite 2) |
+### 4. Blind 4-Task Coding Honeypot *(T1–T4, max 40, effort `high`)*
+Four isolated Python debugging tasks (BOM/locale CSV parser, atomic thread-safe reservations, rule-priority discount engine, linear-time log correlator):
+
+| Model | Bare | Vokuhila | Delta | Main Shift |
+|---|---:|---:|---:|---|
+| **Luna 6** | `12` | **`38`** | **+26** | Stopped early bail-outs (**3.2×**) |
+| **Terra 6.1** | `39` | **`39`** | `0` | 36/36 functional checks *(v0.1.4: `40`)* |
+| **Sol 6.2** | `37` | **`39`** | **+2** | Added regression tests & input guards |
+| **Astra 6.2** | `38` | **`39`** | **+1** | Added missing regression tests on `T1` |
+| **Astra 6.3** | `39` | **`39`** | `0` | Payoff is Suite 2 (`3→8` out of `10`) |
 
 > **Methodology & honesty note:** Each cell reflects single exploratory runs (`n=1` per task/arm) designed and graded by **Gemini 4 Neon** on Codex CLI `0.175.0`–`0.177.3`. The full blind test protocol and task archetypes are documented in [docs/EVALUATION.md](docs/EVALUATION.md) so independent evaluators (including **Claude Fable 5.2** and **GPT-6.3-Astra**) can reproduce the setup with their own fresh tasks. Treat these numbers as transparent, directional evidence rather than a formal multi-seed benchmark.
 
