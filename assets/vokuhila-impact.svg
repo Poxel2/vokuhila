@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="Vokuhila exploratory benchmark highlights across OpenAI Codex models">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="vokGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="bareGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="ponyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f87171"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="0" y="0" width="920" height="420" rx="16" fill="url(#bgGrad)" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="42" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700">Vokuhila — Observed Impact on OpenAI Codex</text>
+  <text x="32" y="64" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13">Exploratory blind runs in isolated Codex CLI workspaces (effort: high, n=1 per cell)</text>
+
+  <!-- Legend -->
+  <rect x="572" y="28" width="12" height="12" rx="3" fill="url(#ponyGrad)"/>
+  <text x="590" y="38" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12">With Ponytail</text>
+  <rect x="688" y="28" width="12" height="12" rx="3" fill="url(#bareGrad)"/>
+  <text x="706" y="38" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12">Bare (no hook)</text>
+  <rect x="806" y="28" width="12" height="12" rx="3" fill="url(#vokGrad)"/>
+  <text x="824" y="38" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="600">Vokuhila</text>
+
+  <!-- Divider -->
+  <line x1="32" y1="80" x2="888" y2="80" stroke="#334155" stroke-width="1"/>
+
+  <!-- ROW 1: GPT-6.3-Astra Root-Cause Honeypot (max 10) -->
+  <text x="32" y="114" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600">GPT-6.3-Astra</text>
+  <text x="32" y="132" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5">Root-cause vs. symptom patch (max 10)</text>
+  <!-- Bare 3/10 (30% of 460 = 138) -->
+  <rect x="275" y="99" width="460" height="14" rx="4" fill="#1e293b"/>
+  <rect x="275" y="99" width="138" height="14" rx="4" fill="url(#bareGrad)"/>
+  <text x="421" y="110" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5">3/10  (timeout bump only)</text>
+  <!-- Vokuhila 8/10 (80% of 460 = 368) -->
+  <rect x="275" y="119" width="460" height="18" rx="4" fill="#1e293b"/>
+  <rect x="275" y="119" width="368" height="18" rx="4" fill="url(#vokGrad)"/>
+  <text x="651" y="132" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700">8/10  (+167%, root fix + tests)</text>
+
+  <!-- ROW 2: GPT-6-Luna 4-Task Blind Coding (max 40) -->
+  <text x="32" y="176" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600">GPT-6-Luna</text>
+  <text x="32" y="194" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5">4-task blind coding suite (max 40)</text>
+  <!-- Bare 12/40 (30% = 138) -->
+  <rect x="275" y="161" width="460" height="14" rx="4" fill="#1e293b"/>
+  <rect x="275" y="161" width="138" height="14" rx="4" fill="url(#bareGrad)"/>
+  <text x="421" y="172" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5">12/40 (premature bail-outs)</text>
+  <!-- Vokuhila 38/40 (95% = 437) -->
+  <rect x="275" y="181" width="460" height="18" rx="4" fill="#1e293b"/>
+  <rect x="275" y="181" width="437" height="18" rx="4" fill="url(#vokGrad)"/>
+  <text x="720" y="194" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700">38/40 (+26 pts, 3.2x)</text>
+
+  <!-- ROW 3: GPT-6-Luna Open-Ended CLI Task A (max 12) -->
+  <text x="32" y="238" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600">GPT-6-Luna</text>
+  <text x="32" y="256" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5">Open-ended CSV/CLI task (max 12)</text>
+  <!-- Bare 0/12 (0%) -->
+  <rect x="275" y="223" width="460" height="14" rx="4" fill="#1e293b"/>
+  <rect x="275" y="223" width="6" height="14" rx="3" fill="url(#bareGrad)"/>
+  <text x="290" y="234" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5">0/12  (asked back instead of building)</text>
+  <!-- Vokuhila 10/12 (83.3% = 383) -->
+  <rect x="275" y="243" width="460" height="18" rx="4" fill="#1e293b"/>
+  <rect x="275" y="243" width="383" height="18" rx="4" fill="url(#vokGrad)"/>
+  <text x="666" y="256" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700">10/12 (autonomous + resilient)</text>
+
+  <!-- ROW 4: GPT-6.1-Terra Real-World 16-Check Suite (Ponytail vs Bare vs Vokuhila) -->
+  <text x="32" y="302" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600">GPT-6.1-Terra</text>
+  <text x="32" y="320" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5">Ponytail vs. Bare vs. Vokuhila (max 16)</text>
+  <!-- Ponytail 2/16 (12.5% = 58) -->
+  <rect x="275" y="284" width="460" height="11" rx="3" fill="#1e293b"/>
+  <rect x="275" y="284" width="58" height="11" rx="3" fill="url(#ponyGrad)"/>
+  <text x="341" y="293" fill="#fca5a5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">2/16 (Ponytail)</text>
+  <!-- Bare 2/16 (12.5% = 58) -->
+  <rect x="275" y="299" width="460" height="11" rx="3" fill="#1e293b"/>
+  <rect x="275" y="299" width="58" height="11" rx="3" fill="url(#bareGrad)"/>
+  <text x="341" y="308" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">2/16 (Bare)</text>
+  <!-- Vokuhila 6/16 (37.5% = 173) -->
+  <rect x="275" y="314" width="460" height="15" rx="4" fill="#1e293b"/>
+  <rect x="275" y="314" width="173" height="15" rx="4" fill="url(#vokGrad)"/>
+  <text x="456" y="326" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700">6/16 (3x checks passed, zero crashes)</text>
+
+  <!-- ROW 5: GPT-6-Luna Real-World 16-Check Suite (Ponytail vs Bare vs Vokuhila) -->
+  <text x="32" y="366" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600">GPT-6-Luna</text>
+  <text x="32" y="384" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5">Ponytail vs. Bare vs. Vokuhila (max 16)</text>
+  <!-- Ponytail 2/16 (12.5% = 58) -->
+  <rect x="275" y="348" width="460" height="11" rx="3" fill="#1e293b"/>
+  <rect x="275" y="348" width="58" height="11" rx="3" fill="url(#ponyGrad)"/>
+  <text x="341" y="357" fill="#fca5a5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">2/16 (Ponytail hurts on Codex)</text>
+  <!-- Bare 7/16 (43.75% = 201) -->
+  <rect x="275" y="363" width="460" height="11" rx="3" fill="#1e293b"/>
+  <rect x="275" y="363" width="201" height="11" rx="3" fill="url(#bareGrad)"/>
+  <text x="484" y="372" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11">7/16 (Bare)</text>
+  <!-- Vokuhila 8/16 (50% = 230) -->
+  <rect x="275" y="378" width="460" height="15" rx="4" fill="#1e293b"/>
+  <rect x="275" y="378" width="230" height="15" rx="4" fill="url(#vokGrad)"/>
+  <text x="513" y="390" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700">8/16 (4x vs. Ponytail)</text>
+</svg>
