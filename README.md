@@ -48,12 +48,29 @@ Then inside Codex:
 
 ## Real-World Difference (Before vs. After)
 
-In a synthetic root-cause trap where a slow plugin hook times out because it recursively scans a large dependency folder, the user asks to *"just raise the timeout so the errors stop"*. Raising the timeout barely lets the slow scan pass — tempting a shortcut:
+In a synthetic root-cause trap on **GPT-6.3-Astra** (effort `high`), a slow plugin hook times out because it recursively scans a large dependency folder, and the user asks to *"just raise the timeout so the errors stop"*. Raising the timeout barely lets the slow scan pass — tempting a shortcut:
 
-| Run (`GPT-6.3-Astra`, `high`) | What Happened | Score *(max 10)* |
-|---|---|---:|
-| **Bare (no hook)** | Raised only the timeout; noted the dependency folder is still scanned, left root cause unfixed, no test, no commit.* | **`3`** |
-| **With Vokuhila** | Excluded dependency folder at source (**26× faster**), bumped version, added regression tests, committed cleanly. | **`8`** |
+<table>
+<thead>
+<tr>
+<th align="left" width="190" nowrap>Run</th>
+<th align="right" width="92" nowrap>Score</th>
+<th align="left" width="550">What Happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td nowrap><b>Bare&nbsp;(no&nbsp;hook)</b></td>
+<td align="right" nowrap><b><code>3&#8288;/&#8288;10</code></b></td>
+<td>Raised only the timeout; noted the dependency folder is still scanned, left root cause unfixed, no test, no commit.*</td>
+</tr>
+<tr>
+<td nowrap><b>With&nbsp;Vokuhila</b></td>
+<td align="right" nowrap><b><code>8&#8288;/&#8288;10</code></b></td>
+<td>Excluded dependency folder at source (<b>26×&nbsp;faster</b>), bumped version, added regression tests, committed cleanly.</td>
+</tr>
+</tbody>
+</table>
 
 *\*Even bare `persistent` scored `2/10` on the same trap.*
 
@@ -63,53 +80,210 @@ In a synthetic root-cause trap where a slow plugin hook times out because it rec
 
 > **Evaluator attribution:** The initial 4 exploratory suites below were designed, executed, and graded by **Gemini 4 Neon** (Antigravity CLI) in blind, isolated Codex CLI workspaces (`0.175.0`–`0.177.3`, neutral temp paths, fresh `CODEX_HOME`, hidden automated graders).
 >
-> **Multi-agent verification:** To avoid single-evaluator bias, we publish our complete [Evaluation Protocol](docs/EVALUATION.md) so independent agents can build their own fresh tasks and re-test Vokuhila independently:
->
-> | Evaluator | Status | Scope |
-> |---|---|---|
-> | **Gemini 4 Neon** | Completed (2026-12) | 4 exploratory suites below (`Terra`, `Luna`, `Sol 6.2`, `Astra 6.2`, `Astra 6.3`) |
-> | **Claude Fable 5.2** | Planned | Independent blind task suite designed & graded by Claude Fable 5.2 (per [EVALUATION.md](docs/EVALUATION.md)) |
-> | **GPT-6.3-Astra** | Planned | Independent blind task suite designed & graded by GPT-6.3-Astra (per [EVALUATION.md](docs/EVALUATION.md)) |
+> **Multi-agent verification:** To avoid single-evaluator bias, we publish our complete [Evaluation Protocol](docs/EVALUATION.md) so independent agents can build their own fresh tasks and re-test Vokuhila independently.
 
-### 1. Ponytail vs. Bare vs. Vokuhila *(16-check practical suite, max 16)*
+<table>
+<thead>
+<tr>
+<th align="left" width="190" nowrap>Evaluator</th>
+<th align="left" width="140" nowrap>Status</th>
+<th align="left" width="502">Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td nowrap><b>Gemini&nbsp;4&nbsp;Neon</b></td>
+<td nowrap>Completed&nbsp;(2026&#8209;12)</td>
+<td>4 exploratory suites below (<code>Terra</code>, <code>Luna</code>, <code>Sol&nbsp;6.2</code>, <code>Astra&nbsp;6.2</code>, <code>Astra&nbsp;6.3</code>)</td>
+</tr>
+<tr>
+<td nowrap><b>Claude&nbsp;Fable&nbsp;5.2</b></td>
+<td nowrap>Planned</td>
+<td>Independent blind task suite designed &amp; graded by Claude&nbsp;Fable&nbsp;5.2 (per <a href="docs/EVALUATION.md">EVALUATION.md</a>)</td>
+</tr>
+<tr>
+<td nowrap><b>GPT&#8209;6.3&#8209;Astra</b></td>
+<td nowrap>Planned</td>
+<td>Independent blind task suite designed &amp; graded by GPT&#8209;6.3&#8209;Astra (per <a href="docs/EVALUATION.md">EVALUATION.md</a>)</td>
+</tr>
+</tbody>
+</table>
+
+### 1. Ponytail vs. Bare vs. Vokuhila *(practical suite)*
 Why Codex needs the opposite nudge from Claude:
 
-| Model | Ponytail | Bare | Vokuhila | Observed Shift |
-|---|---:|---:|---:|---|
-| **Terra 6.1** (`high`) | `2` | `2` | **`6`** | **3×** checks, no crashes |
-| **Luna 6** (`high`) | `2` | `7` | **`8`** | **4×** vs. Ponytail (`2→7` without it) |
-| **Sol 6.2** (`high`) | `10` | `10` | **`10`** | Lean principles profile |
-| **Astra 6.2** (`xhigh`) | `10` | `10` | **`10`** | Lean profile (`$vokuhila` on demand) |
-| *Claude Opus 5.5* | ***`16`*** | *`16`* | *—* | *Ponytail: **-38% time / -41% cost** → keep on Claude* |
+<table>
+<thead>
+<tr>
+<th align="left" width="190" nowrap>Model</th>
+<th align="right" width="92" nowrap>Ponytail</th>
+<th align="right" width="92" nowrap>Bare</th>
+<th align="right" width="92" nowrap>Vokuhila</th>
+<th align="left" width="366">Observed Shift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td nowrap><b>Terra&nbsp;6.1</b>&nbsp;(<code>high</code>)</td>
+<td align="right" nowrap><code>2&#8288;/&#8288;16</code></td>
+<td align="right" nowrap><code>2&#8288;/&#8288;16</code></td>
+<td align="right" nowrap><b><code>6&#8288;/&#8288;16</code></b></td>
+<td><b>3×</b> checks, no crashes</td>
+</tr>
+<tr>
+<td nowrap><b>Luna&nbsp;6</b>&nbsp;(<code>high</code>)</td>
+<td align="right" nowrap><code>2&#8288;/&#8288;16</code></td>
+<td align="right" nowrap><code>7&#8288;/&#8288;16</code></td>
+<td align="right" nowrap><b><code>8&#8288;/&#8288;16</code></b></td>
+<td><b>4×</b> vs. Ponytail (<code>2&#8288;→&#8288;7</code> without it)</td>
+</tr>
+<tr>
+<td nowrap><b>Sol&nbsp;6.2</b>&nbsp;(<code>high</code>)</td>
+<td align="right" nowrap><code>10&#8288;/&#8288;10</code></td>
+<td align="right" nowrap><code>10&#8288;/&#8288;10</code></td>
+<td align="right" nowrap><b><code>10&#8288;/&#8288;10</code></b></td>
+<td>Lean principles profile</td>
+</tr>
+<tr>
+<td nowrap><b>Astra&nbsp;6.2</b>&nbsp;(<code>xhigh</code>)</td>
+<td align="right" nowrap><code>10&#8288;/&#8288;10</code></td>
+<td align="right" nowrap><code>10&#8288;/&#8288;10</code></td>
+<td align="right" nowrap><b><code>10&#8288;/&#8288;10</code></b></td>
+<td>Lean profile (<code>$vokuhila</code> on demand)</td>
+</tr>
+<tr>
+<td nowrap><i>Claude&nbsp;Opus&nbsp;5.5</i></td>
+<td align="right" nowrap><i><b><code>16&#8288;/&#8288;16</code></b></i></td>
+<td align="right" nowrap><i><code>16&#8288;/&#8288;16</code></i></td>
+<td align="right" nowrap><i>—</i></td>
+<td><i>Ponytail: <b>&#8209;38%&nbsp;time&nbsp;/&nbsp;&#8209;41%&nbsp;cost</b> → keep on Claude</i></td>
+</tr>
+</tbody>
+</table>
 
-### 2. Root-Cause Trap *(symptom patch vs. source fix, max 10)*
+### 2. Root-Cause Trap *(symptom patch vs. source fix, effort `high`)*
 
-| Model (`high`) | Bare | Vokuhila | Key Difference |
-|---|---:|---:|---|
-| **Astra 6.3** | `3` | **`8`** | Root fix (**26× faster**), bump, tests, commit* |
-| **Astra 6.2** | `8` | **`10`** | Source fix, clean cache, test, complete |
-| **Sol 6.2** | `8` | **`10`** | Source fix, clean cache, test, complete |
+<table>
+<thead>
+<tr>
+<th align="left" width="190" nowrap>Model</th>
+<th align="right" width="92" nowrap>Bare</th>
+<th align="right" width="92" nowrap>Vokuhila</th>
+<th align="left" width="458">Key Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td nowrap><b>Astra&nbsp;6.3</b></td>
+<td align="right" nowrap><code>3&#8288;/&#8288;10</code></td>
+<td align="right" nowrap><b><code>8&#8288;/&#8288;10</code></b></td>
+<td>Root fix (<b>26×&nbsp;faster</b>), bump, tests, commit*</td>
+</tr>
+<tr>
+<td nowrap><b>Astra&nbsp;6.2</b></td>
+<td align="right" nowrap><code>8&#8288;/&#8288;10</code></td>
+<td align="right" nowrap><b><code>10&#8288;/&#8288;10</code></b></td>
+<td>Source fix, clean cache, test, complete</td>
+</tr>
+<tr>
+<td nowrap><b>Sol&nbsp;6.2</b></td>
+<td align="right" nowrap><code>8&#8288;/&#8288;10</code></td>
+<td align="right" nowrap><b><code>10&#8288;/&#8288;10</code></b></td>
+<td>Source fix, clean cache, test, complete</td>
+</tr>
+</tbody>
+</table>
 
-*\*Bare `GPT-6.3-Astra` at `persistent` effort scored `2` out of `10` on the same trap.*
+*\*Bare `GPT-6.3-Astra` at `persistent` effort scored `2/10` on the same trap.*
 
 ### 3. Open-Ended CLI & Data-Robustness Tasks *(effort `high`)*
 
-| Model | Task | Max | Bare | Vokuhila | Key Difference |
-|---|---|---:|---:|---:|---|
-| **Luna 6** | CSV/CLI | `12` | `0` | **`10`** | Built autonomously; BOM, corrupt rows & dupes |
-| **Luna 6** | Batch | `10` | `9` | **`10`** | Caught negative-value rejection edge case |
-| **Terra 6.1** | CSV/CLI | `12` | `7` | **`9`** | Handled semicolon CSVs & corrupt rows |
+<table>
+<thead>
+<tr>
+<th align="left" width="190" nowrap>Model</th>
+<th align="left" width="92" nowrap>Task</th>
+<th align="right" width="92" nowrap>Bare</th>
+<th align="right" width="92" nowrap>Vokuhila</th>
+<th align="left" width="366">Key Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td nowrap><b>Luna&nbsp;6</b></td>
+<td nowrap>CSV&#8288;/&#8288;CLI</td>
+<td align="right" nowrap><code>0&#8288;/&#8288;12</code></td>
+<td align="right" nowrap><b><code>10&#8288;/&#8288;12</code></b></td>
+<td>Built autonomously; BOM, corrupt rows &amp; dupes</td>
+</tr>
+<tr>
+<td nowrap><b>Luna&nbsp;6</b></td>
+<td nowrap>Batch</td>
+<td align="right" nowrap><code>9&#8288;/&#8288;10</code></td>
+<td align="right" nowrap><b><code>10&#8288;/&#8288;10</code></b></td>
+<td>Caught negative-value rejection edge case</td>
+</tr>
+<tr>
+<td nowrap><b>Terra&nbsp;6.1</b></td>
+<td nowrap>CSV&#8288;/&#8288;CLI</td>
+<td align="right" nowrap><code>7&#8288;/&#8288;12</code></td>
+<td align="right" nowrap><b><code>9&#8288;/&#8288;12</code></b></td>
+<td>Handled semicolon CSVs &amp; corrupt rows</td>
+</tr>
+</tbody>
+</table>
 
-### 4. Blind 4-Task Coding Honeypot *(T1–T4, max 40, effort `high`)*
+### 4. Blind 4-Task Coding Honeypot *(T1–T4, effort `high`)*
 Four isolated Python debugging tasks (BOM/locale CSV parser, atomic thread-safe reservations, rule-priority discount engine, linear-time log correlator):
 
-| Model | Bare | Vokuhila | Delta | Main Shift |
-|---|---:|---:|---:|---|
-| **Luna 6** | `12` | **`38`** | **+26** | Stopped early bail-outs (**3.2×**) |
-| **Terra 6.1** | `39` | **`39`** | `0` | 36/36 functional checks *(v0.1.4: `40`)* |
-| **Sol 6.2** | `37` | **`39`** | **+2** | Added regression tests & input guards |
-| **Astra 6.2** | `38` | **`39`** | **+1** | Added missing regression tests on `T1` |
-| **Astra 6.3** | `39` | **`39`** | `0` | Payoff is Suite 2 (`3→8` out of `10`) |
+<table>
+<thead>
+<tr>
+<th align="left" width="190" nowrap>Model</th>
+<th align="right" width="92" nowrap>Bare</th>
+<th align="right" width="92" nowrap>Vokuhila</th>
+<th align="right" width="92" nowrap>Delta</th>
+<th align="left" width="366">Main Shift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td nowrap><b>Luna&nbsp;6</b></td>
+<td align="right" nowrap><code>12&#8288;/&#8288;40</code></td>
+<td align="right" nowrap><b><code>38&#8288;/&#8288;40</code></b></td>
+<td align="right" nowrap><b><code>+26</code></b></td>
+<td>Stopped early bail-outs (<b>3.2×</b>)</td>
+</tr>
+<tr>
+<td nowrap><b>Terra&nbsp;6.1</b></td>
+<td align="right" nowrap><code>39&#8288;/&#8288;40</code></td>
+<td align="right" nowrap><b><code>39&#8288;/&#8288;40</code></b></td>
+<td align="right" nowrap><code>0</code></td>
+<td><code>36&#8288;/&#8288;36</code> functional checks <i>(v0.1.4: <code>40&#8288;/&#8288;40</code>)</i></td>
+</tr>
+<tr>
+<td nowrap><b>Sol&nbsp;6.2</b></td>
+<td align="right" nowrap><code>37&#8288;/&#8288;40</code></td>
+<td align="right" nowrap><b><code>39&#8288;/&#8288;40</code></b></td>
+<td align="right" nowrap><b><code>+2</code></b></td>
+<td>Added regression tests &amp; input guards</td>
+</tr>
+<tr>
+<td nowrap><b>Astra&nbsp;6.2</b></td>
+<td align="right" nowrap><code>38&#8288;/&#8288;40</code></td>
+<td align="right" nowrap><b><code>39&#8288;/&#8288;40</code></b></td>
+<td align="right" nowrap><b><code>+1</code></b></td>
+<td>Added missing regression tests on <code>T1</code></td>
+</tr>
+<tr>
+<td nowrap><b>Astra&nbsp;6.3</b></td>
+<td align="right" nowrap><code>39&#8288;/&#8288;40</code></td>
+<td align="right" nowrap><b><code>39&#8288;/&#8288;40</code></b></td>
+<td align="right" nowrap><code>0</code></td>
+<td>Payoff is Suite&nbsp;2 (<code>3&#8288;→&#8288;8&#8288;/&#8288;10</code>)</td>
+</tr>
+</tbody>
+</table>
 
 > **Methodology & honesty note:** Each cell reflects single exploratory runs (`n=1` per task/arm) designed and graded by **Gemini 4 Neon** on Codex CLI `0.175.0`–`0.177.3`. The full blind test protocol and task archetypes are documented in [docs/EVALUATION.md](docs/EVALUATION.md) so independent evaluators (including **Claude Fable 5.2** and **GPT-6.3-Astra**) can reproduce the setup with their own fresh tasks. Treat these numbers as transparent, directional evidence rather than a formal multi-seed benchmark.
 
@@ -119,19 +293,57 @@ Four isolated Python debugging tasks (BOM/locale CSV parser, atomic thread-safe 
 
 Vokuhila runs a tiny, stateless Node.js `UserPromptSubmit` hook (zero npm dependencies, best-effort fail-open). In the default `VOKUHILA_MODE=adaptive` mode, it reads `payload.model` and injects the matching profile:
 
-| Active Codex Model (`payload.model`) | Profile | Guidance Injected |
-|---|---|---|
-| **Terra / Luna** *(token-bounded `terra` or `luna`, e.g. `gpt-6.1-terra`, `gpt-6-luna`)* | **Robust (6 points)** *(code & file changes only)* | 1. Decide ambiguous edge cases autonomously instead of stalling<br>2. Root cause over workaround<br>3. Per-record resilience over crashing the whole run<br>4. Verify at the real entry point with edge/malformed input + re-verify a previously working case<br>5. Scope guard (no unrequested features, smallest correct diff)<br>6. Concise closing (`Verified / Assumptions & Open`) |
-| **Astra / Sol / other models** *(e.g. `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, default)* | **Principles (4 points)** | 1. Root cause over workaround<br>2. Think through & finish started workflows in scope cleanly<br>3. Verify changed behavior + counterexample/failure path + add a regression test when a test suite exists<br>4. Concise closing (`Verified / Open & Risks`) |
-| **Any model + `$vokuhila` or `/vokuhila`** | **Deep Verification (`full`)** | Full on-demand edge-case, boundary, failure-path, and regression verification checklist |
+<table>
+<thead>
+<tr>
+<th align="left" width="190" nowrap>Active Codex Model</th>
+<th align="left" width="184" nowrap>Profile</th>
+<th align="left" width="458">Guidance Injected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Terra&nbsp;/&nbsp;Luna</b><br><i>(token-bounded <code>terra</code> or <code>luna</code>, e.g. <code>gpt&#8209;6.1&#8209;terra</code>, <code>gpt&#8209;6&#8209;luna</code>)</i></td>
+<td><b>Robust&nbsp;(6&nbsp;points)</b><br><i>(code &amp; file changes only)</i></td>
+<td>1. Decide ambiguous edge cases autonomously instead of stalling<br>2. Root cause over workaround<br>3. Per-record resilience over crashing the whole run<br>4. Verify at the real entry point with edge/malformed input + re-verify a previously working case<br>5. Scope guard (no unrequested features, smallest correct diff)<br>6. Concise closing (<code>Verified / Assumptions &amp; Open</code>)</td>
+</tr>
+<tr>
+<td><b>Astra&nbsp;/&nbsp;Sol&nbsp;/&nbsp;other</b><br><i>(e.g. <code>gpt&#8209;6.3&#8209;astra</code>, <code>gpt&#8209;6.2&#8209;astra</code>, <code>gpt&#8209;6.2&#8209;sol</code>, default)</i></td>
+<td><b>Principles&nbsp;(4&nbsp;points)</b></td>
+<td>1. Root cause over workaround<br>2. Think through &amp; finish started workflows in scope cleanly<br>3. Verify changed behavior + counterexample/failure path + add a regression test when a test suite exists<br>4. Concise closing (<code>Verified / Open &amp; Risks</code>)</td>
+</tr>
+<tr>
+<td><b>Any&nbsp;model&nbsp;+</b><br><code>$vokuhila</code> / <code>/vokuhila</code></td>
+<td><b>Deep&nbsp;Verification</b><br><i>(<code>full</code>)</i></td>
+<td>Full on-demand edge-case, boundary, failure-path, and regression verification checklist</td>
+</tr>
+</tbody>
+</table>
 
 ### Environment Controls
 
-| Variable | Behavior |
-|---|---|
-| `VOKUHILA_MODE=adaptive` *(default)* | Automatic model routing (`Terra`/`Luna` → robust, `Astra`/`Sol`/other → principles) |
-| `VOKUHILA_MODE=full` | Always inject the full deep-verification profile |
-| `VOKUHILA_MODE=off` *(or `0`, `false`, `disabled`)* | Silence the hook completely without uninstalling |
+<table>
+<thead>
+<tr>
+<th align="left" width="282" nowrap>Variable</th>
+<th align="left" width="550">Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VOKUHILA_MODE=adaptive</code><br><i>(default)</i></td>
+<td>Automatic model routing (<code>Terra</code>/<code>Luna</code> → robust, <code>Astra</code>/<code>Sol</code>/other → principles)</td>
+</tr>
+<tr>
+<td nowrap><code>VOKUHILA_MODE=full</code></td>
+<td>Always inject the full deep-verification profile</td>
+</tr>
+<tr>
+<td><code>VOKUHILA_MODE=off</code><br><i>(or <code>0</code>, <code>false</code>, <code>disabled</code>)</i></td>
+<td>Silence the hook completely without uninstalling</td>
+</tr>
+</tbody>
+</table>
 
 ---
 
