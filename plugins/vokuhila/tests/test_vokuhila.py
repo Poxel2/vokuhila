@@ -77,6 +77,7 @@ class VokuhilaPluginTests(unittest.TestCase):
                 self.assertLess(ctx.index("1. Decide autonomously:"), ctx.index("2. Root cause over workaround:"))
                 self.assertIn("3. Robustness over crash:", ctx)
                 self.assertIn("4. Real verification:", ctx)
+                self.assertIn("add a regression test", ctx)
                 self.assertIn("5. Scope guard:", ctx)
                 self.assertIn("6. Keep closing concise:", ctx)
 

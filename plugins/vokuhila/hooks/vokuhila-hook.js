@@ -40,7 +40,7 @@ const CONTEXT_ROBUST = [
   '1. Decide autonomously: Resolve ambiguous edge cases sensibly and conservatively yourself instead of asking back (only stop for real security, permission, data-loss, or approval blockers).',
   '2. Root cause over workaround: Fix problems durably at their actual source rather than applying short-lived local patches.',
   '3. Robustness over crash: Handle or report malformed individual records and input variants cleanly instead of silently crashing the whole run (unless a hard abort is explicitly required).',
-  '4. Real verification: Run the actual entry point once against a self-constructed edge/malformed input and verify both exit code and output content; after robustness changes, re-verify a previously working case.',
+  '4. Real verification: Run the actual entry point once against a self-constructed edge/malformed input and verify both exit code and output content; after robustness changes, re-verify a previously working case, and add a regression test when editing code in a repo with an existing test suite.',
   '5. Scope guard: Thoroughness applies to root cause, verification, and robustness — not unrequested extra features; for bug fixes, keep the smallest correct diff.',
   '6. Keep closing concise: Verified / Assumptions & Open.'
 ].join('\n');

@@ -98,13 +98,13 @@ In a synthetic root-cause trap on **GPT-6.3-Astra** (effort `high`), a slow plug
 </tr>
 <tr>
 <td nowrap><b>Claude&nbsp;Fable&nbsp;5.2</b></td>
-<td nowrap>Planned</td>
+<td nowrap>In&nbsp;progress</td>
 <td>Independent blind suite by Claude&nbsp;Fable&nbsp;5.2 (per <a href="docs/EVALUATION.md">EVALUATION.md</a>)</td>
 </tr>
 <tr>
 <td nowrap><b>GPT&#8209;6.3&#8209;Astra</b></td>
-<td nowrap>Planned</td>
-<td>Independent blind suite by GPT&#8209;6.3&#8209;Astra (per <a href="docs/EVALUATION.md">EVALUATION.md</a>)</td>
+<td nowrap>Completed&nbsp;(2026&#8209;12)</td>
+<td>5 well-specified tasks (40 runs): <code>194&#8288;/&#8288;200</code> → <code>194&#8288;/&#8288;200</code> (<code>+10.1%</code> CLI tokens)</td>
 </tr>
 </tbody>
 </table>
@@ -289,6 +289,66 @@ Four isolated Python debugging tasks (BOM/locale CSV parser, atomic thread-safe 
 
 ---
 
+## Independent Evaluation by GPT-6.3-Astra *(40 Runs, Well-Specified Tasks)*
+
+Following [docs/EVALUATION.md](docs/EVALUATION.md), **GPT-6.3-Astra** independently authored 5 fresh compact Python tasks (`A–E`, 15–43 lines each) with complete formal README specs and a `bwrap`-isolated hidden grader (40 blind runs on Codex CLI `0.177.3`, effort `high`, Vokuhila `v1.0.0`, hook verified `20/20` vs. `0/20`):
+
+<table>
+<thead>
+<tr>
+<th align="left" width="150" nowrap>Model</th>
+<th align="right" width="84" nowrap>Bare</th>
+<th align="right" width="84" nowrap>Vokuhila</th>
+<th align="right" width="84" nowrap>Tokens</th>
+<th align="left" width="430">Key Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td nowrap><b>Astra&nbsp;6.3</b></td>
+<td align="right" nowrap><code>50&#8288;/&#8288;50</code></td>
+<td align="right" nowrap><b><code>50&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>+21.2%</code></td>
+<td>Both 50/50; hook added extra generator-abort test on C</td>
+</tr>
+<tr>
+<td nowrap><b>Sol&nbsp;6.2</b></td>
+<td align="right" nowrap><code>49&#8288;/&#8288;50</code></td>
+<td align="right" nowrap><b><code>50&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>+24.5%</code></td>
+<td>Hook added missing regression test on E (<code>9&#8288;→&#8288;10</code>)</td>
+</tr>
+<tr>
+<td nowrap><b>Terra&nbsp;6.1</b></td>
+<td align="right" nowrap><code>50&#8288;/&#8288;50</code></td>
+<td align="right" nowrap><b><code>49&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>+10.8%</code></td>
+<td>Only bare left a regression test on E (<code>10&#8288;→&#8288;9</code>)</td>
+</tr>
+<tr>
+<td nowrap><b>Luna&nbsp;6</b></td>
+<td align="right" nowrap><code>45&#8288;/&#8288;50</code></td>
+<td align="right" nowrap><b><code>45&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>&#8209;9.7%</code></td>
+<td>Missed regression test 10/10 times <i>(fixed in <code>v1.0.1</code>)</i></td>
+</tr>
+<tr>
+<td nowrap><b>Total&nbsp;(40&nbsp;runs)</b></td>
+<td align="right" nowrap><b><code>194&#8288;/&#8288;200</code></b></td>
+<td align="right" nowrap><b><code>194&#8288;/&#8288;200</code></b></td>
+<td align="right" nowrap><b><code>+10.1%</code></b></td>
+<td><b><code>+15.1%</code></b> avg runtime (<code>68.5s&#8288;→&#8288;78.9s</code>); 97% bare ceiling</td>
+</tr>
+</tbody>
+</table>
+
+> **What both evaluations show together (no apples-to-oranges):**
+> - **Well-specified compact tickets (`high` effort):** When every edge case and non-shortcut constraint is already written out in the prompt and README (Astra's `A–E` — and Neon's Suite 4 on `Astra`/`Sol`/`Terra`), bare Codex already scores **95–98%**. Here Vokuhila adds **~10% CLI tokens and ~15% runtime with zero score gain** — it is not a free speedup on crystal-clear tickets.
+> - **Underspecified prompts & unguarded shortcut traps:** When a real-world prompt tempts a quick patch without forbidding it (Suite 2: `Astra 6.3` `3/10 → 8/10`) or leaves specs/edge cases underdefined (Suites 1, 3, 4: `Luna 6` `0/12 → 10/12`, `12/40 → 38/40`), Vokuhila acts as the safety net against lazy shortcuts and early bail-outs.
+> - **Direct improvement from Astra's audit (`v1.0.1`):** All 12/12 point losses in Astra's 40 runs were missing regression tests — including 10/10 on `Luna 6` because `v1.0.0`'s `Terra/Luna` profile lacked an explicit regression-test clause. Adding that clause in `v1.0.1` and spot-checking Luna pairs `A` & `E` on Astra's exact isolated suite moved `Task E` from `9/10` (`bare`) to **`10/10`** (`v1.0.1`, regression test added), while `Task A` remained `9/10 → 9/10`.
+
+---
+
 ## How It Works (Model-Adaptive Advisory Profiles)
 
 Vokuhila runs a tiny, stateless Node.js `UserPromptSubmit` hook (zero npm dependencies, best-effort fail-open). In the default `VOKUHILA_MODE=adaptive` mode, it reads `payload.model` and injects the matching profile:
@@ -305,7 +365,7 @@ Vokuhila runs a tiny, stateless Node.js `UserPromptSubmit` hook (zero npm depend
 <tr>
 <td><b>Terra&nbsp;/&nbsp;Luna</b><br><i>(token-bounded <code>terra</code> / <code>luna</code>)</i></td>
 <td><b>Robust&nbsp;(6&nbsp;points)</b><br><i>(code &amp; file changes only)</i></td>
-<td>1. Decide ambiguous edge cases autonomously instead of stalling<br>2. Root cause over workaround<br>3. Per-record resilience over crashing the whole run<br>4. Verify at the real entry point with edge/malformed input + re-verify a previously working case<br>5. Scope guard (no unrequested features, smallest correct diff)<br>6. Concise closing (<code>Verified / Assumptions &amp; Open</code>)</td>
+<td>1. Decide ambiguous edge cases autonomously instead of stalling<br>2. Root cause over workaround<br>3. Per-record resilience over crashing the whole run<br>4. Verify at the real entry point with edge/malformed input + re-verify a previously working case + add a regression test when a test suite exists<br>5. Scope guard (no unrequested features, smallest correct diff)<br>6. Concise closing (<code>Verified / Assumptions &amp; Open</code>)</td>
 </tr>
 <tr>
 <td><b>Astra&nbsp;/&nbsp;Sol&nbsp;/&nbsp;other</b><br><i>(default profile)</i></td>

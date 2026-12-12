@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Codex-only advisory quality & anti-shortcut plugin (complementary mindset to Ponytail).",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "vokuhila",
       "source": "./plugins/vokuhila",
       "description": "Codex-only advisory quality booster: model-adaptive thoroughness & root-cause profiles (Terra/Luna robust profile, Astra/Sol/default principles profile) via UserPromptSubmit hook plus on-demand /vokuhila deep verification.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "productivity"
     }
   ]
