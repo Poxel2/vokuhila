@@ -309,7 +309,7 @@ Following [docs/EVALUATION.md](docs/EVALUATION.md), **GPT-6.3-Astra** independen
 <td align="right" nowrap><code>50&#8288;/&#8288;50</code></td>
 <td align="right" nowrap><b><code>50&#8288;/&#8288;50</code></b></td>
 <td align="right" nowrap><code>+21.2%</code></td>
-<td>Both 50/50; hook added extra generator-abort test on C</td>
+<td>Hook added extra generator-abort test on C</td>
 </tr>
 <tr>
 <td nowrap><b>Sol&nbsp;6.2</b></td>
