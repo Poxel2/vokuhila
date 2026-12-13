@@ -387,7 +387,7 @@ Following [docs/EVALUATION.md](docs/EVALUATION.md), **Claude Fable 5.2** designe
 <td align="right" nowrap><code>38&#8288;·&#8288;36</code></td>
 <td align="right" nowrap><b><code>44&#8288;/&#8288;50</code></b></td>
 <td align="right" nowrap><b><code>+98%</code></b></td>
-<td><b><code>+7</code> vs. Ø bare</b> (<code>+3</code> outcome, <code>+4</code> tests: <code>5&#8288;/&#8288;5</code> vs. <code>0&#8288;/&#8288;10</code>)</td>
+<td><b><code>+7</code></b> (<code>+3</code> outcome, <code>+4</code> tests: <code>5&#8288;/&#8288;5</code> vs. <code>0&#8288;/&#8288;10</code>)</td>
 </tr>
 <tr>
 <td nowrap><b>Total&nbsp;(60&nbsp;runs)</b></td>
