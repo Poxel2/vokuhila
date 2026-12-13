@@ -24,7 +24,7 @@ Different AI coding models fail in opposite ways:
 
 **Vokuhila** flips the nudge specifically for **Codex**: keep the final report crisp (*front*), while pushing for real root-cause fixes, autonomous edge-case handling, and actual entry-point verification (*back*) — **without** over-engineering.
 
-![Vokuhila observed impact on OpenAI Codex](assets/vokuhila-impact.svg)
+![Vokuhila three-evaluator summary on OpenAI Codex](assets/vokuhila-impact.svg)
 
 ---
 
