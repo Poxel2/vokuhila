@@ -97,14 +97,14 @@ In a synthetic root-cause trap on **GPT-6.3-Astra** (effort `high`), a slow plug
 <td>4 exploratory suites below (<code>Terra</code>, <code>Luna</code>, <code>Sol&nbsp;6.2</code>, <code>Astra&nbsp;6.2/6.3</code>)</td>
 </tr>
 <tr>
-<td nowrap><b>Claude&nbsp;Fable&nbsp;5.2</b></td>
-<td nowrap>In&nbsp;progress</td>
-<td>Independent blind suite by Claude&nbsp;Fable&nbsp;5.2 (per <a href="docs/EVALUATION.md">EVALUATION.md</a>)</td>
+<td nowrap><b>Claude&nbsp;Fable&nbsp;5.2</b><br><i>(+&nbsp;Opus&nbsp;5.5)</i></td>
+<td nowrap>Completed&nbsp;(2026&#8209;12)</td>
+<td>5 tasks, 2× bare noise baseline (60 runs, <code>v1.0.1</code>): <code>184&#8288;/&#8288;200</code> → <code>191&#8288;/&#8288;200</code> (Luna <code>+7</code>)</td>
 </tr>
 <tr>
 <td nowrap><b>GPT&#8209;6.3&#8209;Astra</b></td>
 <td nowrap>Completed&nbsp;(2026&#8209;12)</td>
-<td>5 well-specified tasks (40 runs): <code>194&#8288;/&#8288;200</code> → <code>194&#8288;/&#8288;200</code> (<code>+10.1%</code> CLI tokens)</td>
+<td>5 well-specified tasks (40 runs, <code>v1.0.0</code>): <code>194&#8288;/&#8288;200</code> → <code>194&#8288;/&#8288;200</code> (<code>+10.1%</code> CLI tokens)</td>
 </tr>
 </tbody>
 </table>
@@ -342,10 +342,77 @@ Following [docs/EVALUATION.md](docs/EVALUATION.md), **GPT-6.3-Astra** independen
 </tbody>
 </table>
 
-> **What both evaluations show together (no apples-to-oranges):**
-> - **Well-specified compact tickets (`high` effort):** When every edge case and non-shortcut constraint is already written out in the prompt and README (Astra's `A–E` — and Neon's Suite 4 on `Astra`/`Sol`/`Terra`), bare Codex already scores **95–98%**. Here Vokuhila adds **~10% CLI tokens and ~15% runtime with zero score gain** — it is not a free speedup on crystal-clear tickets.
-> - **Underspecified prompts & unguarded shortcut traps:** When a real-world prompt tempts a quick patch without forbidding it (Suite 2: `Astra 6.3` `3/10 → 8/10`) or leaves specs/edge cases underdefined (Suites 1, 3, 4: `Luna 6` `0/12 → 10/12`, `12/40 → 38/40`), Vokuhila acts as the safety net against lazy shortcuts and early bail-outs.
-> - **Direct improvement from Astra's audit (`v1.0.1`):** All 12/12 point losses in Astra's 40 runs were missing regression tests — including 10/10 on `Luna 6` because `v1.0.0`'s `Terra/Luna` profile lacked an explicit regression-test clause. Adding that clause in `v1.0.1` and spot-checking Luna pairs `A` & `E` on Astra's exact isolated suite moved `Task E` from `9/10` (`bare`) to **`10/10`** (`v1.0.1`, regression test added), while `Task A` remained `9/10 → 9/10`.
+> **Direct improvement from Astra's audit (`v1.0.1`):** All 12/12 point losses in Astra's 40 runs were missing regression tests — including 10/10 on `Luna 6` because `v1.0.0`'s `Terra/Luna` profile lacked an explicit regression-test clause. Adding that clause in `v1.0.1` and spot-checking Luna pairs `A` & `E` on Astra's exact isolated suite moved `Task E` from `9/10` (`bare`) to **`10/10`** (`v1.0.1`, regression test added), while `Task A` remained `9/10 → 9/10`.
+
+---
+
+## Independent Evaluation by Claude Fable 5.2 / Opus 5.5 *(60 Runs, 2× Bare Noise Baseline)*
+
+Following [docs/EVALUATION.md](docs/EVALUATION.md), **Claude Fable 5.2** designed 5 fresh tasks (`A–E`, with realistic shortcut-tempting prompts), hidden graders (separating **44 outcome** vs. **6 process** points per model), and the test harness; **Claude Opus 5.5** ran the grader revision, pilot, and all **60 scored runs** on Codex CLI `0.177.3` (effort `high`, pinned Vokuhila `v1.0.1` at `1ca0afc`, hook verified `20/20` vs. `0/40`, two `bare` runs per cell as a noise baseline):
+
+<table>
+<thead>
+<tr>
+<th align="left" width="150" nowrap>Model</th>
+<th align="right" width="84" nowrap>Bare&nbsp;1·2</th>
+<th align="right" width="84" nowrap>Vokuhila</th>
+<th align="right" width="84" nowrap>Tokens</th>
+<th align="left" width="430">Key Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td nowrap><b>Astra&nbsp;6.3</b></td>
+<td align="right" nowrap><code>50&#8288;·&#8288;50</code></td>
+<td align="right" nowrap><b><code>50&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>+17%</code></td>
+<td>Ceiling (<code>50&#8288;/&#8288;50</code>); <code>+17%</code> duration, cost only</td>
+</tr>
+<tr>
+<td nowrap><b>Sol&nbsp;6.2</b></td>
+<td align="right" nowrap><code>50&#8288;·&#8288;50</code></td>
+<td align="right" nowrap><b><code>50&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>+13%</code></td>
+<td>Ceiling (<code>50&#8288;/&#8288;50</code>); <code>+22%</code> duration, longer closings</td>
+</tr>
+<tr>
+<td nowrap><b>Terra&nbsp;6.1</b></td>
+<td align="right" nowrap><code>44&#8288;·&#8288;50</code></td>
+<td align="right" nowrap><b><code>47&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>+15%</code></td>
+<td>Within bare spread (<code>44&#8288;–&#8288;50</code>); <code>+25%</code> duration</td>
+</tr>
+<tr>
+<td nowrap><b>Luna&nbsp;6</b></td>
+<td align="right" nowrap><code>38&#8288;·&#8288;36</code></td>
+<td align="right" nowrap><b><code>44&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><b><code>+98%</code></b></td>
+<td><b><code>+7</code> vs. Ø bare</b> (<code>+3</code> outcome, <code>+4</code> tests: <code>5&#8288;/&#8288;5</code> vs. <code>0&#8288;/&#8288;10</code>)</td>
+</tr>
+<tr>
+<td nowrap><b>Total&nbsp;(60&nbsp;runs)</b></td>
+<td align="right" nowrap><b><code>182&#8288;·&#8288;186</code></b></td>
+<td align="right" nowrap><b><code>191&#8288;/&#8288;200</code></b></td>
+<td align="right" nowrap><b><code>+30.4%</code></b></td>
+<td><b><code>+7</code> vs. Ø bare</b> (<code>184&#8288;→&#8288;191</code>); <code>+31.6%</code> avg duration</td>
+</tr>
+</tbody>
+</table>
+
+> **Caveats noted by Claude Fable 5.2 / Opus 5.5:**
+> - **Small sample & noise:** `n=1` Vokuhila and `n=2` Bare per cell is directional, not statistically significant. `Vokuhila` exceeded the bare-to-bare spread in **4/20 cells** (all `Luna 6`: A `+2`, B `+1`, D `+1`, E `+1`), tied at `10/10` in 13 cells, stayed inside the bare spread in 3 cells (including `Terra B`: `7` vs. bare `7/10`, i.e. 3 pts below Bare 2), and never scored below both bare runs.
+> - **Luna's breakdown:** Outcome points (`E`) moved `37 / 35 → 39` (`+3` vs. Ø bare; source fix on A, atomic batches on C); process points (`P`, red/green regression tests) moved `1 / 1 → 5` (`+4`; bare ran/added tests in `0/10` runs vs. `5/5` with Vokuhila `v1.0.1`, 4 red/green-valid) — at ~2× tokens and `1.8×` wall time (`81s → 142s`). Because there was no parallel `v1.0.0` arm, this reflects the full `v1.0.1` hook rather than isolating the single regression-test line.
+> - **Environment:** Windows `unelevated` sandbox hit `pytest` temp-dir permission errors in `48/60` runs (`19/20` Vokuhila, `29/40` Bare, because Vokuhila ran tests more often); most runs worked around it, while 2 Terra Bare runs and 1 Luna Vokuhila run (Task A) could not execute the test suite.
+
+---
+
+## Three-Evaluator Takeaway *(Observed Lift vs. Risk Trade-Off)*
+
+Across **Gemini 4 Neon** (exploratory suites), **GPT-6.3-Astra** (40 runs, `v1.0.0`), and **Claude Fable 5.2 / Opus 5.5** (60 runs, `v1.0.1`):
+
+- **Where Vokuhila delivers clear, repeatable lift (`Luna 6`, and underspecified tasks on `Terra 6.1`):** Across both Neon (`12→38/40`, `0→10/12`) and Fable/Opus (`37 Ø → 44/50`, beating bare noise in 4/5 tasks with both outcome and regression-test gains), `Luna 6` benefits consistently — trading extra tokens/time for finishing thoroughly instead of bailing out or skipping tests.
+- **Where Vokuhila is mostly overhead (`Astra 6.3` & `Sol 6.2` on clear single-repo specs):** Both independent evaluations hit a **99–100% bare ceiling** (`100/100` in Fable/Opus, `99/100` in Astra), where the default `Principles` profile adds **~13–24% tokens and ~15–22% runtime** with ~0 score lift.
+- **Why `Principles` stays on by default in `adaptive` (precaution vs. cost):** Keeping the lean 4-point `Principles` profile on flagship models is a deliberate **insurance trade-off**, not a claim of general gains on well-specified tickets — motivated by real-world shortcut traps where the user points directly at a cached/installed file path (Neon Suite 2: `Astra 6.3` `3/10 → 8/10`, `bare persistent` `2/10`). If you only run flagship models on well-specified tickets and prefer zero hook overhead, set `VOKUHILA_MODE=off` and invoke `/vokuhila` on demand.
 
 ---
 
