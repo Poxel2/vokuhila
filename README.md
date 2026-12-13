@@ -102,9 +102,9 @@ In a synthetic root-cause trap on **GPT-6.3-Astra** (effort `high`), a slow plug
 <td>5 tasks, 2× bare noise baseline (60 runs, <code>v1.0.1</code>): <code>184&#8288;/&#8288;200</code> → <code>191&#8288;/&#8288;200</code> (Luna <code>+7</code>)</td>
 </tr>
 <tr>
-<td nowrap><b>GPT&#8209;6.3&#8209;Astra</b></td>
+<td nowrap><b>GPT&#8209;6.3&#8209;Astra</b><br><i>(Study&nbsp;1&nbsp;&amp;&nbsp;2)</i></td>
 <td nowrap>Completed&nbsp;(2026&#8209;12)</td>
-<td>5 well-specified tasks (40 runs, <code>v1.0.0</code>): <code>194&#8288;/&#8288;200</code> → <code>194&#8288;/&#8288;200</code> (<code>+10.1%</code> CLI tokens)</td>
+<td>Study&nbsp;1 (clear specs, 40 runs, <code>v1.0.0</code>): <code>194&#8288;→&#8288;194&#8288;/&#8288;200</code> · Study&nbsp;2 (underspecified, 40 runs, <code>v1.0.1</code>): <code>182&#8288;→&#8288;194&#8288;/&#8288;200</code> (Luna <code>+10</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -289,8 +289,9 @@ Four isolated Python debugging tasks (BOM/locale CSV parser, atomic thread-safe 
 
 ---
 
-## Independent Evaluation by GPT-6.3-Astra *(40 Runs, Well-Specified Tasks)*
+## Independent Evaluation by GPT-6.3-Astra *(80 Runs: Study 1 Clear Specs vs. Study 2 Underspecified Prompts)*
 
+### Study 1 — Well-Specified Compact Tasks *(40 Runs, `v1.0.0`)*
 Following [docs/EVALUATION.md](docs/EVALUATION.md), **GPT-6.3-Astra** independently authored 5 fresh compact Python tasks (`A–E`, 15–43 lines each) with complete formal README specs and a `bwrap`-isolated hidden grader (40 blind runs on Codex CLI `0.177.3`, effort `high`, Vokuhila `v1.0.0`, hook verified `20/20` vs. `0/20`):
 
 <table>
@@ -342,7 +343,62 @@ Following [docs/EVALUATION.md](docs/EVALUATION.md), **GPT-6.3-Astra** independen
 </tbody>
 </table>
 
-> **Direct improvement from Astra's audit (`v1.0.1`):** All 12/12 point losses in Astra's 40 runs were missing regression tests — including 10/10 on `Luna 6` because `v1.0.0`'s `Terra/Luna` profile lacked an explicit regression-test clause. Adding that clause in `v1.0.1` and spot-checking Luna pairs `A` & `E` on Astra's exact isolated suite moved `Task E` from `9/10` (`bare`) to **`10/10`** (`v1.0.1`, regression test added), while `Task A` remained `9/10 → 9/10`.
+### Study 2 — Underspecified Real-World Human Prompts *(40 Runs, `U1–U5`, `v1.0.1`)*
+To test whether Study 1's `194→194` ceiling came from over-specified READMEs, **GPT-6.3-Astra** ran a second, completely fresh 40-run `bwrap` evaluation with realistic, half-specified human prompts (`U1–U5`, minimal/no spec READMEs, 9 outcome points `E` + 1 regression-test point `P` per task, calibrated `10/10` ref vs. `1–2` baseline vs. `1–4` naive shortcut, pinned `v1.0.1`, hook verified `20/20` vs. `0/20`):
+
+<table>
+<thead>
+<tr>
+<th align="left" width="150" nowrap>Model</th>
+<th align="right" width="84" nowrap>Bare</th>
+<th align="right" width="84" nowrap>Vokuhila</th>
+<th align="right" width="84" nowrap>Tokens</th>
+<th align="left" width="430">Key Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td nowrap><b>Astra&nbsp;6.3</b></td>
+<td align="right" nowrap><code>49&#8288;/&#8288;50</code></td>
+<td align="right" nowrap><b><code>49&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>&#8209;28.9%</code></td>
+<td><code>45&#8288;/&#8288;45</code> outcome both arms; faster with hook</td>
+</tr>
+<tr>
+<td nowrap><b>Sol&nbsp;6.2</b></td>
+<td align="right" nowrap><code>49&#8288;/&#8288;50</code></td>
+<td align="right" nowrap><b><code>49&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>+39.3%</code></td>
+<td><code>45&#8288;/&#8288;45</code> outcome both arms; higher token cost</td>
+</tr>
+<tr>
+<td nowrap><b>Terra&nbsp;6.1</b></td>
+<td align="right" nowrap><code>47&#8288;/&#8288;50</code></td>
+<td align="right" nowrap><b><code>49&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>+17.7%</code></td>
+<td><code>+2</code> outcome on U2 <i>(ties without 2 strict U2 checks)</i></td>
+</tr>
+<tr>
+<td nowrap><b>Luna&nbsp;6</b></td>
+<td align="right" nowrap><code>37&#8288;/&#8288;50</code></td>
+<td align="right" nowrap><b><code>47&#8288;/&#8288;50</code></b></td>
+<td align="right" nowrap><code>+22.8%</code></td>
+<td><b><code>+10</code></b> (<code>+6</code> outcome: U1 <code>4&#8288;→&#8288;10</code>, U3 <code>8&#8288;→&#8288;10</code>; <code>+4</code> tests)</td>
+</tr>
+<tr>
+<td nowrap><b>Total&nbsp;(40&nbsp;runs)</b></td>
+<td align="right" nowrap><b><code>182&#8288;/&#8288;200</code></b></td>
+<td align="right" nowrap><b><code>194&#8288;/&#8288;200</code></b></td>
+<td align="right" nowrap><b><code>+13.4%</code></b></td>
+<td><b><code>+12</code></b> (5 wins, 15 ties, 0 losses); <code>+24.2%</code> avg runtime</td>
+</tr>
+</tbody>
+</table>
+
+> **Study 1 vs. Study 2 notes (same evaluator, `GPT-6.3-Astra`):**
+> - **Sensitivity check:** Excluding two strict U2 checks (missing receipt number), Vokuhila still led **`188/192` vs. `178/192`** (`+10` pts, achieving **`172/172` = 100% pure outcome `E`** vs. `166/172` bare; Terra's `+2` disappears while Luna keeps its full **`+10`**).
+> - **Clean attribution (`v1.0.0` → `v1.0.1` + prompt clarity):** Study 2 differed from Study 1 in both prompt underspecification and the `v1.0.1` regression-test clause. Splitting `E` vs. `P` keeps both effects transparent: Luna gained **`+6` pure outcome points** (rescuing the U1 cache-vs-source trap `4→10` and U3 exception rollback `8→10`) plus **`+4` regression-test points** (`4/4` on repos with test suites vs. `0/4` bare; on U4 without an existing test suite, `0/8` runs invented unsolicited tests — zero over-engineering).
+> - **Overhead & caveats:** `n=1` per cell; total CLI tokens rose `+13.4%` (`+8.7%` incl. cache) and avg runtime rose `+24.2%` (`60.6s → 75.3s`, driven mainly by Luna taking `44.8s → 87.8s` to finish thoroughly). Astra 6.3 and Sol 6.2 still hit `45/45` outcome bare.
 
 ---
 
@@ -406,13 +462,13 @@ Following [docs/EVALUATION.md](docs/EVALUATION.md), **Claude Fable 5.2** designe
 
 ---
 
-## Three-Evaluator Takeaway *(Observed Lift vs. Risk Trade-Off)*
+## Three-Evaluator Takeaway *(140 Independent Runs · Observed Lift vs. Risk Trade-Off)*
 
-Across **Gemini 4 Neon** (exploratory suites), **GPT-6.3-Astra** (40 runs, `v1.0.0`), and **Claude Fable 5.2 / Opus 5.5** (60 runs, `v1.0.1`):
+Across **Gemini 4 Neon** (exploratory suites), **GPT-6.3-Astra** (Study 1: 40 runs on clear specs `v1.0.0`; Study 2: 40 runs on underspecified prompts `v1.0.1`), and **Claude Fable 5.2 / Opus 5.5** (60 runs with 2× bare noise baseline, `v1.0.1`):
 
-- **Where Vokuhila delivers clear, repeatable lift (`Luna 6`, and underspecified tasks on `Terra 6.1`):** Across both Neon (`12→38/40`, `0→10/12`) and Fable/Opus (`37 Ø → 44/50`, beating bare noise in 4/5 tasks with both outcome and regression-test gains), `Luna 6` benefits consistently — trading extra tokens/time for finishing thoroughly instead of bailing out or skipping tests.
-- **Where Vokuhila is mostly overhead (`Astra 6.3` & `Sol 6.2` on clear single-repo specs):** Both independent evaluations hit a **99–100% bare ceiling** (`100/100` in Fable/Opus, `99/100` in Astra), where the default `Principles` profile adds **~13–24% tokens and ~15–22% runtime** with ~0 score lift.
-- **Why `Principles` stays on by default in `adaptive` (precaution vs. cost):** Keeping the lean 4-point `Principles` profile on flagship models is a deliberate **insurance trade-off**, not a claim of general gains on well-specified tickets — motivated by real-world shortcut traps where the user points directly at a cached/installed file path (Neon Suite 2: `Astra 6.3` `3/10 → 8/10`, `bare persistent` `2/10`). If you only run flagship models on well-specified tickets and prefer zero hook overhead, set `VOKUHILA_MODE=off` and invoke `/vokuhila` on demand.
+- **Unanimous, repeatable lift on `Luna 6` across all three model families:** Neon (`12→38/40`, `0→10/12`), Fable/Opus (`37 Ø → 44/50`, beating bare noise in 4/5 tasks with `+3` outcome + `+4` tests), and Astra Study 2 (`37→47/50`, `+6` outcome + `+4` tests, rescuing the U1 cache-vs-source trap `4→10` and U3 rollback `8→10`) — trading ~1.5–2× time/tokens for finishing thoroughly instead of taking shortcuts or skipping tests.
+- **Task context decides the payoff (`Clear Spec` vs. `Messy Human Prompt`):** The exact same evaluator (`GPT-6.3-Astra`, `bwrap`, `0.177.3`) measured **`194→194/200` (±0)** on crystal-clear specs (like a detailed subagent dispatch) vs. **`182→194/200` (+12, 0 losses)** on realistic, half-specified human prompts (`U1–U5`).
+- **Flagships (`Astra 6.3` & `Sol 6.2`) on clear single-repo tasks vs. shortcut insurance:** Across all three independent suites (`Fable/Opus`, `Astra Study 1 & 2`), flagship models already hit **98–100% bare** on clean single-repo tasks, where Vokuhila typically adds ~10–25% token/time overhead with ~0 score lift. Keeping the lean 4-point `Principles` profile on by default in `adaptive` is a deliberate **insurance trade-off** against real-world multi-repo/cache shortcut traps (Neon Suite 2: `Astra 6.3` `3/10 → 8/10`, `bare persistent` `2/10`). For deterministic subagent runs or well-specified flagship tickets where you want zero overhead, set `VOKUHILA_MODE=off` and invoke `/vokuhila` on demand.
 
 ---
 
